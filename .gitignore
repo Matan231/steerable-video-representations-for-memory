@@ -1,6 +1,6 @@
 .venv
 assets/
 outputs/
-lora_step_004000_fp32.npz
+residual_rgb_adapter_fp32.npz
 __pycache__/
 *.py[cod]

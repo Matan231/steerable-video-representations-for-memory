@@ -5,7 +5,7 @@
   "gpu_idle_mib": 1,
   "peak_gpu_used_mib_sampled": 44458,
   "model_load_s": 18.91702473675832,
-  "checkpoint": "lora_step_004000_fp32.npz",
+  "checkpoint": "residual_rgb_adapter_fp32.npz",
   "qwen_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
   "jax_version": "0.12.0.1",
   "torch_version": "2.8.0+cu128",

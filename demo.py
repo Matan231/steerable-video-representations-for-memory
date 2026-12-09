@@ -1,4 +1,4 @@
-"""Run the STAR step-4000 question-conditioned RGB checkpoint."""
+"""Run the trained question-conditioned RGB adapter."""
 import argparse
 import importlib
 import json
