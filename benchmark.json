@@ -1,0 +1,393 @@
+{
+  "gpu": "NVIDIA RTX A6000",
+  "driver": "595.80",
+  "gpu_mib": 49140,
+  "gpu_idle_mib": 1,
+  "peak_gpu_used_mib_sampled": 44458,
+  "model_load_s": 18.91702473675832,
+  "checkpoint": "lora_step_004000_fp32.npz",
+  "qwen_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "jax_version": "0.12.0.1",
+  "torch_version": "2.8.0+cu128",
+  "samples": 12,
+  "warmups": 3,
+  "latency_s": {
+    "video_preprocess_s": {
+      "p50": 0.5932551480364054,
+      "p95": 7.963675406784748
+    },
+    "text_embedding_s": {
+      "p50": 0.028707270976155996,
+      "p95": 0.02945448097307235
+    },
+    "vae_encode_s": {
+      "p50": 0.3386115045286715,
+      "p95": 0.34495650853496046
+    },
+    "dit_s": {
+      "p50": 0.04234575293958187,
+      "p95": 0.04418385792523623
+    },
+    "representation_s": {
+      "p50": 1.0036263465881348,
+      "p95": 8.373710862756704
+    },
+    "vae_decode_s": {
+      "p50": 0.4388510100543499,
+      "p95": 0.44450073000043633
+    },
+    "qwen_preprocess_s": {
+      "p50": 0.061325867427513,
+      "p95": 0.19846738637425002
+    },
+    "qwen_answer_s": {
+      "p50": 0.12462376593612134,
+      "p95": 0.13445376728195696
+    },
+    "end_to_end_s": {
+      "p50": 1.6429628271143883,
+      "p95": 8.986666521569711
+    }
+  },
+  "timings": [
+    {
+      "video": "1G90H",
+      "answer": "B",
+      "video_preprocess_s": 9.55556537490338,
+      "text_embedding_s": 0.1784526128321886,
+      "vae_encode_s": 15.554808696266264,
+      "dit_s": 28.998392867855728,
+      "representation_s": 54.28721955185756,
+      "vae_decode_s": 5.181129787117243,
+      "qwen_preprocess_s": 0.4718571910634637,
+      "qwen_answer_s": 0.22322088899090886,
+      "end_to_end_s": 60.163427419029176,
+      "latent_shape": [
+        1,
+        16,
+        5,
+        16,
+        24
+      ],
+      "latent_bytes": 61440
+    },
+    {
+      "video": "LD6TD",
+      "answer": "B",
+      "video_preprocess_s": 8.209013937972486,
+      "text_embedding_s": 0.029422577004879713,
+      "vae_encode_s": 0.33717366214841604,
+      "dit_s": 0.04430333478376269,
+      "representation_s": 8.619913511909544,
+      "vae_decode_s": 0.4379066191613674,
+      "qwen_preprocess_s": 0.05676426086574793,
+      "qwen_answer_s": 0.1237277751788497,
+      "end_to_end_s": 9.23831216711551,
+      "latent_shape": [
+        1,
+        16,
+        5,
+        16,
+        24
+      ],
+      "latent_bytes": 61440
+    },
+    {
+      "video": "TGUKM",
+      "answer": "B",
+      "video_preprocess_s": 4.889421531930566,
+      "text_embedding_s": 0.02885754592716694,
+      "vae_encode_s": 0.338244013953954,
+      "dit_s": 0.04429977526888251,
+      "representation_s": 5.300822867080569,
+      "vae_decode_s": 0.4382472690194845,
+      "qwen_preprocess_s": 0.14902729587629437,
+      "qwen_answer_s": 0.12266894383355975,
+      "end_to_end_s": 6.010766375809908,
+      "latent_shape": [
+        1,
+        16,
+        5,
+        16,
+        24
+      ],
+      "latent_bytes": 61440
+    },
+    {
+      "video": "ZAJAJ",
+      "answer": "D",
+      "video_preprocess_s": 6.3831059923395514,
+      "text_embedding_s": 0.028926094993948936,
+      "vae_encode_s": 0.33859873469918966,
+      "dit_s": 0.04421858489513397,
+      "representation_s": 6.794849406927824,
+      "vae_decode_s": 0.4348973142914474,
+      "qwen_preprocess_s": 0.041999552864581347,
+      "qwen_answer_s": 0.1215181122533977,
+      "end_to_end_s": 7.3932643863372505,
+      "latent_shape": [
+        1,
+        16,
+        5,
+        16,
+        24
+      ],
+      "latent_bytes": 61440
+    },
+    {
+      "video": "4YL07",
+      "answer": "A",
+      "video_preprocess_s": 0.9390089162625372,
+      "text_embedding_s": 0.029290256090462208,
+      "vae_encode_s": 0.33774428302422166,
+      "dit_s": 0.04337706370279193,
+      "representation_s": 1.349420519080013,
+      "vae_decode_s": 0.43944661132991314,
+      "qwen_preprocess_s": 0.22925611678510904,
+      "qwen_answer_s": 0.13595488993451,
+      "end_to_end_s": 2.154078137129545,
+      "latent_shape": [
+        1,
+        16,
+        5,
+        16,
+        24
+      ],
+      "latent_bytes": 61440
+    },
+    {
+      "video": "RZY2I",
+      "answer": "B",
+      "video_preprocess_s": 0.5260374089702964,
+      "text_embedding_s": 0.028691166080534458,
+      "vae_encode_s": 0.34048737585544586,
+      "dit_s": 0.042414852883666754,
+      "representation_s": 0.9376308037899435,
+      "vae_decode_s": 0.4387658000923693,
+      "qwen_preprocess_s": 0.05314943613484502,
+      "qwen_answer_s": 0.12462312588468194,
+      "end_to_end_s": 1.5541691659018397,
+      "latent_shape": [
+        1,
+        16,
+        5,
+        16,
+        24
+      ],
+      "latent_bytes": 61440
+    },
+    {
+      "video": "CR5G1",
+      "answer": "B",
+      "video_preprocess_s": 0.5469760447740555,
+      "text_embedding_s": 0.028719015885144472,
+      "vae_encode_s": 0.3436223603785038,
+      "dit_s": 0.04225056292489171,
+      "representation_s": 0.9615679839625955,
+      "vae_decode_s": 0.43619827600196004,
+      "qwen_preprocess_s": 0.06990472786128521,
+      "qwen_answer_s": 0.1325259949080646,
+      "end_to_end_s": 1.6001969827339053,
+      "latent_shape": [
+        1,
+        16,
+        5,
+        16,
+        24
+      ],
+      "latent_bytes": 61440
+    },
+    {
+      "video": "WRW74",
+      "answer": "A",
+      "video_preprocess_s": 0.5901422691531479,
+      "text_embedding_s": 0.028611084911972284,
+      "vae_encode_s": 0.3390693049877882,
+      "dit_s": 0.04228551313281059,
+      "representation_s": 1.000108172185719,
+      "vae_decode_s": 0.4381645480170846,
+      "qwen_preprocess_s": 0.067863245960325,
+      "qwen_answer_s": 0.13322557602077723,
+      "end_to_end_s": 1.6393615421839058,
+      "latent_shape": [
+        1,
+        16,
+        5,
+        16,
+        24
+      ],
+      "latent_bytes": 61440
+    },
+    {
+      "video": "VKXLL",
+      "answer": "B",
+      "video_preprocess_s": 0.4988473141565919,
+      "text_embedding_s": 0.028666965663433075,
+      "vae_encode_s": 0.33862427435815334,
+      "dit_s": 0.04181711282581091,
+      "representation_s": 0.9079556670039892,
+      "vae_decode_s": 0.44402299588546157,
+      "qwen_preprocess_s": 0.035477323923259974,
+      "qwen_answer_s": 0.12347432412207127,
+      "end_to_end_s": 1.510930310934782,
+      "latent_shape": [
+        1,
+        16,
+        5,
+        16,
+        24
+      ],
+      "latent_bytes": 61440
+    },
+    {
+      "video": "M1GW9",
+      "answer": "C",
+      "video_preprocess_s": 0.6525016170926392,
+      "text_embedding_s": 0.028643126133829355,
+      "vae_encode_s": 0.3384163938462734,
+      "dit_s": 0.04198460187762976,
+      "representation_s": 1.0615457389503717,
+      "vae_decode_s": 0.4373367680236697,
+      "qwen_preprocess_s": 0.08900252124294639,
+      "qwen_answer_s": 0.13225795608013868,
+      "end_to_end_s": 1.7201429842971265,
+      "latent_shape": [
+        1,
+        16,
+        5,
+        16,
+        24
+      ],
+      "latent_bytes": 61440
+    },
+    {
+      "video": "6H78U",
+      "answer": "C",
+      "video_preprocess_s": 9.895482468884438,
+      "text_embedding_s": 0.029223507270216942,
+      "vae_encode_s": 0.33456899877637625,
+      "dit_s": 0.04415544494986534,
+      "representation_s": 10.303430419880897,
+      "vae_decode_s": 0.43258787225931883,
+      "qwen_preprocess_s": 0.07351532205939293,
+      "qwen_answer_s": 0.12462440598756075,
+      "end_to_end_s": 10.93415802018717,
+      "latent_shape": [
+        1,
+        16,
+        5,
+        16,
+        24
+      ],
+      "latent_bytes": 61440
+    },
+    {
+      "video": "SMVKB",
+      "answer": "C",
+      "video_preprocess_s": 0.596368026919663,
+      "text_embedding_s": 0.02869552606716752,
+      "vae_encode_s": 0.3465871340595186,
+      "dit_s": 0.04240599274635315,
+      "representation_s": 1.0140566797927022,
+      "vae_decode_s": 0.4450846272520721,
+      "qwen_preprocess_s": 0.054788488894701004,
+      "qwen_answer_s": 0.13263431610539556,
+      "end_to_end_s": 1.6465641120448709,
+      "latent_shape": [
+        1,
+        16,
+        5,
+        16,
+        24
+      ],
+      "latent_bytes": 61440
+    },
+    {
+      "video": "DQ46N",
+      "answer": "B",
+      "video_preprocess_s": 0.4625302590429783,
+      "text_embedding_s": 0.02931276708841324,
+      "vae_encode_s": 0.3385118138976395,
+      "dit_s": 0.04191359179094434,
+      "representation_s": 0.8722684318199754,
+      "vae_decode_s": 0.4389362200163305,
+      "qwen_preprocess_s": 0.041550242342054844,
+      "qwen_answer_s": 0.12008321983739734,
+      "end_to_end_s": 1.472838114015758,
+      "latent_shape": [
+        1,
+        16,
+        5,
+        16,
+        24
+      ],
+      "latent_bytes": 61440
+    },
+    {
+      "video": "80E3X",
+      "answer": "A",
+      "video_preprocess_s": 0.5386378937400877,
+      "text_embedding_s": 0.029627686832100153,
+      "vae_encode_s": 0.3401000862941146,
+      "dit_s": 0.04221251280978322,
+      "representation_s": 0.9505781796760857,
+      "vae_decode_s": 0.4403559910133481,
+      "qwen_preprocess_s": 0.044897476211190224,
+      "qwen_answer_s": 0.11958683002740145,
+      "end_to_end_s": 1.5554184769280255,
+      "latent_shape": [
+        1,
+        16,
+        5,
+        16,
+        24
+      ],
+      "latent_bytes": 61440
+    },
+    {
+      "video": "ABHC6",
+      "answer": "A",
+      "video_preprocess_s": 0.5975182480178773,
+      "text_embedding_s": 0.02848667511716485,
+      "vae_encode_s": 0.33765932312235236,
+      "dit_s": 0.043480274733155966,
+      "representation_s": 1.0071445209905505,
+      "vae_decode_s": 0.4389693890698254,
+      "qwen_preprocess_s": 0.1732766069471836,
+      "qwen_answer_s": 0.12003125017508864,
+      "end_to_end_s": 1.7394217671826482,
+      "latent_shape": [
+        1,
+        16,
+        5,
+        16,
+        24
+      ],
+      "latent_bytes": 61440
+    }
+  ],
+  "historical_answers_replayed": 12,
+  "historical_answers_available": 12,
+  "shape_and_runtime": {
+    "batch_size": 1,
+    "sampled_frames": 17,
+    "height": 128,
+    "width": 192,
+    "qwen_sample_fps": 2,
+    "residual_scale": 0.1,
+    "video_decoder_for_qwen": "decord 0.6.0",
+    "attention": "GenCeption dot_product, Qwen SDPA",
+    "checkpoint_sha256": "477a61c714877e1f39d789ade632771622f88f8cbe0de3f3bc1993cf0f62335d",
+    "representation_dtype": "BF16",
+    "startup_cache": "Filesystem page cache populated by prior attempt. Excludes first-clip compilation."
+  },
+  "weight_bytes": {
+    "adapter": 47190662,
+    "genception_dit": 2847810118,
+    "wan_vae": 507591892,
+    "wan_umt5": 11361920418,
+    "qwen3_vl_8b": 17534339512
+  },
+  "representation_pipeline_weight_bytes": 14764513090,
+  "qa_pipeline_weight_bytes": 32298852602
+}

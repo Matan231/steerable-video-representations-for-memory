@@ -1,0 +1,9 @@
+{
+  "file": "lora_step_004000_fp32.npz",
+  "bytes": 47190662,
+  "sha256": "477a61c714877e1f39d789ade632771622f88f8cbe0de3f3bc1993cf0f62335d",
+  "rank": 16,
+  "alpha": 16.0,
+  "seed": 0,
+  "residual_scale": 0.1
+}

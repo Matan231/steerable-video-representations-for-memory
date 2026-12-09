@@ -1,0 +1,26 @@
+[
+  {
+    "path": "genception_1.3b/genception_1.3b_config.json",
+    "url": "https://storage.googleapis.com/representations4d/checkpoints/genception/genception_1.3b_config.json",
+    "bytes": 803,
+    "sha256": "7c2c6ceb39ad74c8df549037e1806d9799e633ad762371f500418910fdb88ce3"
+  },
+  {
+    "path": "genception_1.3b/genception_1.3b_transformer.npz",
+    "url": "https://storage.googleapis.com/representations4d/checkpoints/genception/genception_1.3b_transformer.npz",
+    "bytes": 2847810118,
+    "sha256": "f073b6026f1d6bf31b57864caea60b303c19d0ee8ab949aa9896e3573a1eb18f"
+  },
+  {
+    "path": "genception_1.3b/vae/config.json",
+    "url": "https://storage.googleapis.com/representations4d/checkpoints/genception/vae/config.json",
+    "bytes": 724,
+    "sha256": "f0c1cc1d7decb5badc384f54691746a27a9aeff49f7ebca974e583389342d527"
+  },
+  {
+    "path": "genception_1.3b/vae/diffusion_pytorch_model.safetensors",
+    "url": "https://storage.googleapis.com/representations4d/checkpoints/genception/vae/diffusion_pytorch_model.safetensors",
+    "bytes": 507591892,
+    "sha256": "d6e524b3fffede1787a74e81b30976dce5400c4439ba64222168e607ed19e793"
+  }
+]

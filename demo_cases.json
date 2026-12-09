@@ -1,0 +1,216 @@
+{
+  "dataset": "STAR validation",
+  "quick": [
+    "4YL07",
+    "M1GW9",
+    "6H78U"
+  ],
+  "cases": [
+    {
+      "video_id": "ZAJAJ",
+      "question_id": "Interaction_T1_3710",
+      "question": "Which object was opened by the person?",
+      "choices": [
+        "The box.",
+        "The closet/cabinet.",
+        "The bag.",
+        "The laptop."
+      ],
+      "answer": "D",
+      "source_start_sec": 24.1,
+      "source_end_sec": 29.1,
+      "expected_adapter": "D",
+      "expected_original": "D",
+      "source_sha256": "64c0b61312078407ae1c5e30b59a1ac92d14cdb2173d263c8cf1f9c166e64f3f"
+    },
+    {
+      "video_id": "4YL07",
+      "question_id": "Sequence_T1_3516",
+      "question": "Which object did the person take after they watched at the picture?",
+      "choices": [
+        "The cup/glass/bottle.",
+        "The phone/camera.",
+        "The pillow.",
+        "The bag."
+      ],
+      "answer": "A",
+      "source_start_sec": 7.0,
+      "source_end_sec": 14.2,
+      "expected_adapter": "A",
+      "expected_original": "A",
+      "source_sha256": "b6fa13008e9fd85a171b862b6b1cf3c2ed654e711b8c989638316bec4f9087dd"
+    },
+    {
+      "video_id": "RZY2I",
+      "question_id": "Sequence_T2_3722",
+      "question": "Which object did the person take before they opened the window?",
+      "choices": [
+        "The shoe.",
+        "The bag.",
+        "The book.",
+        "The closet/cabinet."
+      ],
+      "answer": "B",
+      "source_start_sec": 4.0,
+      "source_end_sec": 10.0,
+      "expected_adapter": "B",
+      "expected_original": "B",
+      "source_sha256": "54a65497da06dfa014c3efcab01f1109548c1ef16a63d2d6c5c15d8d412fffdb"
+    },
+    {
+      "video_id": "CR5G1",
+      "question_id": "Sequence_T3_5970",
+      "question": "What happened after the person sat on the floor?",
+      "choices": [
+        "Took the bag.",
+        "Took the phone/camera.",
+        "Took the blanket.",
+        "Took the box."
+      ],
+      "answer": "C",
+      "source_start_sec": 10.9,
+      "source_end_sec": 18.6,
+      "expected_adapter": "B",
+      "expected_original": "B",
+      "source_sha256": "a5fc327d011b3ad895f61dceae0a37906d1e9ec18b10a4ee5efafbdb5d35ebb9"
+    },
+    {
+      "video_id": "WRW74",
+      "question_id": "Sequence_T3_2552",
+      "question": "What happened after the person took the dish?",
+      "choices": [
+        "Opened the door.",
+        "Threw the clothes.",
+        "Put down the blanket.",
+        "Opened the box."
+      ],
+      "answer": "D",
+      "source_start_sec": 1.9,
+      "source_end_sec": 9.3,
+      "expected_adapter": "A",
+      "expected_original": "D",
+      "source_sha256": "682649a613c571a1fd6d61b1f11a8c0d7c3e5d46ee2a96762c2e07ffd79740e6",
+      "historical_original": "A"
+    },
+    {
+      "video_id": "VKXLL",
+      "question_id": "Prediction_T4_1756",
+      "question": "Which object would the person open next after they put down the dish?",
+      "choices": [
+        "The pillow.",
+        "The box.",
+        "The bag.",
+        "The book."
+      ],
+      "answer": "B",
+      "source_start_sec": 16.9,
+      "source_end_sec": 23.725,
+      "expected_adapter": "B",
+      "expected_original": "B",
+      "source_sha256": "8e5aa4fba189ad33e20ce0130b6e17a5c83ed5cc68671f61b325a4cf378e642b"
+    },
+    {
+      "video_id": "M1GW9",
+      "question_id": "Prediction_T3_848",
+      "question": "Which object would the person throw next?",
+      "choices": [
+        "The bag.",
+        "The clothes.",
+        "The pillow.",
+        "The blanket."
+      ],
+      "answer": "C",
+      "source_start_sec": 3.8,
+      "source_end_sec": 11.0,
+      "expected_adapter": "C",
+      "expected_original": "A",
+      "source_sha256": "29af9395cce57cbff2e79ed57dcdfde9761db7c8d07f9f102296d8f0bcaf7b38"
+    },
+    {
+      "video_id": "6H78U",
+      "question_id": "Prediction_T4_2",
+      "question": "Which object would the person take next after they put down the clothes?",
+      "choices": [
+        "The book.",
+        "The bag.",
+        "The phone/camera.",
+        "The towel."
+      ],
+      "answer": "D",
+      "source_start_sec": 14.7,
+      "source_end_sec": 21.7,
+      "expected_adapter": "C",
+      "expected_original": "A",
+      "source_sha256": "bb884add5656731808d85134060eff3b1f04eb37f3837ab2192fe43b8db849c9",
+      "historical_original": "C"
+    },
+    {
+      "video_id": "SMVKB",
+      "question_id": "Feasibility_T2_1027",
+      "question": "What else is the person able to do with the door?",
+      "choices": [
+        "Close the door.",
+        "Wash the door.",
+        "Open the door.",
+        "Take the door."
+      ],
+      "answer": "A",
+      "source_start_sec": 16.5,
+      "source_end_sec": 23.6,
+      "expected_adapter": "C",
+      "expected_original": "C",
+      "source_sha256": "b432970e72eadcb25b2641f718bf57dc8e8922934dd6fc8801f779f98a229331"
+    },
+    {
+      "video_id": "DQ46N",
+      "question_id": "Feasibility_T5_1983",
+      "question": "Which object is the person able to hold after taking the cup/glass/bottle?",
+      "choices": [
+        "The broom.",
+        "The dish.",
+        "The clothes.",
+        "The box."
+      ],
+      "answer": "B",
+      "source_start_sec": 6.2,
+      "source_end_sec": 11.5,
+      "expected_adapter": "B",
+      "expected_original": "B",
+      "source_sha256": "835c193dcc135ad2826b8c0ea765312bcb7232d05267af6b6d4bd351c758e39d"
+    },
+    {
+      "video_id": "80E3X",
+      "question_id": "Feasibility_T6_1091",
+      "question": "What is the person able to do after turning on the light?",
+      "choices": [
+        "Open the book.",
+        "Put down the broom.",
+        "Take the food.",
+        "Lie on the bed."
+      ],
+      "answer": "C",
+      "source_start_sec": 8.8,
+      "source_end_sec": 14.1,
+      "expected_adapter": "A",
+      "expected_original": "A",
+      "source_sha256": "9de98e617efa0c70d65639ff96fe4bbc59e757d6eebbd74b739c809e8151126b"
+    },
+    {
+      "video_id": "ABHC6",
+      "question_id": "Feasibility_T6_650",
+      "question": "What is the person able to do after walking through the doorway?",
+      "choices": [
+        "Hold the clothes.",
+        "Tidy up the closet/cabinet.",
+        "Put down the blanket.",
+        "Take the clothes."
+      ],
+      "answer": "D",
+      "source_start_sec": 0.0,
+      "source_end_sec": 4.9,
+      "expected_adapter": "A",
+      "expected_original": "A",
+      "source_sha256": "4147ff99d684515527c005497a234a47f27f862b998e18513ca8045198fa8e6a"
+    }
+  ]
+}

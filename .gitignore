@@ -1,0 +1,6 @@
+.venv/
+assets/
+outputs/
+lora_step_004000_fp32.npz
+__pycache__/
+*.py[cod]
