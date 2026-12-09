@@ -1,4 +1,4 @@
-# Question-conditioned video representations
+# Steerable Video Representations for Memory
 
 This release runs the trained residual RGB adapter. Given a clip and a question, GenCeption produces a compact, question-conditioned video latent. The QA demo decodes that latent back to RGB and gives it to Qwen3-VL-8B. It also runs the same Qwen reader on the original RGB clip for comparison.
 
