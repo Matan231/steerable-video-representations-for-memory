@@ -66,6 +66,12 @@ Latency was measured with both models loaded on one RTX A6000, on 12 held-out ST
 
 The experimental 100-example STAR validation run scored 61% with the adapter and 56% with Qwen on the original RGB input. The three-clip demo verifies reproducibility and the 12-clip subset is for timing. See [demo_cases.json](demo_cases.json) for the exact clips and trims.
 
+## Presentation
+
+[Steerable Video Representations for Memory (PDF)](docs/steerable-video-representations.pdf)
+
+![RGB experiment pipeline from slide 9](docs/rgb-pipeline.png)
+
 ## Dependency sources
 
 - [GenCeption code and checkpoint](https://github.com/google-deepmind/representations4d). The base weights are obtained from the upstream storage bucket and verified using [upstream_assets.json](upstream_assets.json).
