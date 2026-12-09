@@ -1,23 +1,26 @@
 # Steerable Video Representations for Memory
 
-[Download the handoff](https://github.com/Matan231/steerable-video-representations-for-memory/releases/download/v0.1.0/steerable-video-representations-for-memory.tar.gz) · [Presentation (PDF)](docs/steerable-video-representations.pdf) · [RGB pipeline (PNG)](docs/rgb-pipeline.png)
+![RGB pipeline from the presentation](docs/rgb-pipeline.png)
 
-## Run the 12-clip demo
+## Latency
 
-Requires Linux x86-64, an NVIDIA GPU, Git, [uv](https://docs.astral.sh/uv/getting-started/installation/), and 45 GB of free disk space. Tested on a 48 GB RTX A6000.
+| Operation | Median | p95 |
+| --- | ---: | ---: |
+| Video to latent | 1.00 s | 8.37 s |
+| Video to QA answer | 1.64 s | 8.99 s |
 
-```bash
-tar -xzf steerable-video-representations-for-memory.tar.gz
-cd steerable-video-representations-for-memory
-./setup.sh qa
-.venv/bin/python setup_assets.py clips --demo-set benchmark
-./run.sh demo --set benchmark --check
-```
+Measured on 12 clips after 3 warmups on an RTX A6000. QA includes RGB decoding and answer generation. Model loading took 18.92 s in the benchmark.
 
-For a quick check, run `./run.sh demo --check` after setup. The same check can run with `sbatch demo.sbatch`.
+## System
 
-For the encoder or QA command options, run `./run.sh encode --help` or `./run.sh qa --help`. Use `./setup.sh encoder` to install the encoder alone.
+| Component | Configuration |
+| --- | --- |
+| Encoder | GenCeption 1.3B with Wan UMT5-XXL question conditioning |
+| QA reader | Qwen3-VL-8B |
+| Input | 17 sampled frames at 128 × 192 |
+| Adapter | Rank-16 LoRA, 47.19 MB |
+| Output | 60 KiB BF16 latent per clip and question |
+| GPU | RTX A6000 (48 GB), 43.4 GiB peak with QA |
+| Base model downloads | 14.8 GB for the encoder, 32.3 GB with the QA reader |
 
-## Technical details
-
-The adapter is 47.19 MB and the BF16 latent payload is 60 KiB per clip and question. On the RTX A6000, warm median latency was 1.00 s to encode and 1.64 s to answer. [Benchmark details](benchmark.json)
+[Handoff archive and setup](https://github.com/Matan231/steerable-video-representations-for-memory/releases/download/v0.1.0/steerable-video-representations-for-memory.tar.gz) · [Presentation (PDF)](https://github.com/Matan231/steerable-video-representations-for-memory/blob/main/docs/steerable-video-representations.pdf)
