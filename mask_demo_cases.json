@@ -2,6 +2,36 @@
   "dataset": "STAR validation",
   "cases": [
     {
+      "video_id": "3B81O",
+      "question_id": "Feasibility_T2_767",
+      "question": "What else is the person able to do with the window?",
+      "choices": [
+        "Sit on the window.",
+        "Open the window.",
+        "Hold the window.",
+        "Close the window."
+      ],
+      "answer": "D",
+      "source_start_sec": 0.0,
+      "source_end_sec": 7.9,
+      "source_sha256": "1204a1e04faff6aa766a4ebead6999ecb67f027169a8b26428d59a484a42b7d5"
+    },
+    {
+      "video_id": "4YL07",
+      "question_id": "Sequence_T1_3516",
+      "question": "Which object did the person take after they watched at the picture?",
+      "choices": [
+        "The cup/glass/bottle.",
+        "The phone/camera.",
+        "The pillow.",
+        "The bag."
+      ],
+      "answer": "A",
+      "source_start_sec": 7.0,
+      "source_end_sec": 14.2,
+      "source_sha256": "b6fa13008e9fd85a171b862b6b1cf3c2ed654e711b8c989638316bec4f9087dd"
+    },
+    {
       "video_id": "OCVY4",
       "question_id": "Interaction_T1_3855",
       "question": "Which object was taken by the person?",
@@ -15,36 +45,6 @@
       "source_start_sec": 1.1,
       "source_end_sec": 8.1,
       "source_sha256": "81b8603abf861b38d12f9dff802c0d80ea9f99603dcb30bf5f6f467a65080376"
-    },
-    {
-      "video_id": "I562C",
-      "question_id": "Interaction_T4_3827",
-      "question": "What did the person do while they were sitting on the chair and touching the food?",
-      "choices": [
-        "Took the dish.",
-        "Took the picture.",
-        "Washed the dish.",
-        "Put down the sandwich."
-      ],
-      "answer": "A",
-      "source_start_sec": 14.5,
-      "source_end_sec": 19.9,
-      "source_sha256": "81a254ca587904b10aa6b93f930aa874d83537428012c812e3259ba1ec07f8b3"
-    },
-    {
-      "video_id": "BAUQE",
-      "question_id": "Interaction_T3_2954",
-      "question": "What did the person do while they were touching the clothes?",
-      "choices": [
-        "Tidied up the clothes.",
-        "Took the clothes.",
-        "Washed the clothes.",
-        "Put down the clothes."
-      ],
-      "answer": "A",
-      "source_start_sec": 0.0,
-      "source_end_sec": 7.0,
-      "source_sha256": "d7596c6841c0064d35f77d7bbd7b38e92521114de6e24080f2e14c5caccb51bf"
     }
   ]
 }

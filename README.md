@@ -42,4 +42,4 @@ Measured on 12 clips after 3 warmups on an L40S. Peak GPU memory was 27.4 GiB fo
 
 The demo writes three side-by-side comparison videos to `outputs/masking/`. To also run QA, use `./setup.sh qa` and `./run.sh mask-demo --qa`.
 
-[Handoff archive and setup](https://github.com/Matan231/steerable-video-representations-for-memory/releases/download/v0.2.0/steerable-video-representations-for-memory.tar.gz) · [Presentation (PDF)](https://github.com/Matan231/steerable-video-representations-for-memory/blob/main/docs/steerable-video-representations.pdf)
+[Handoff archive and setup](https://github.com/Matan231/steerable-video-representations-for-memory/releases/download/v0.2.1/steerable-video-representations-for-memory.tar.gz) · [Presentation (PDF)](https://github.com/Matan231/steerable-video-representations-for-memory/blob/main/docs/steerable-video-representations.pdf)

@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
 HANDOFF_NAME = "steerable-video-representations-for-memory"
 RELEASE_URL = (
-    f"https://github.com/Matan231/{HANDOFF_NAME}/releases/download/v0.2.0/{HANDOFF_NAME}.tar.gz"
+    f"https://github.com/Matan231/{HANDOFF_NAME}/releases/download/v0.2.1/{HANDOFF_NAME}.tar.gz"
 )
 GENCEPTION = "d5bf6bad6a781bbfb5edb1ac98b53feb2a8dcf5d"
 WAN_CODE = "9737cba9c1c3c4d04b33fcad41c111989865d315"
