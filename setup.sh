@@ -2,8 +2,8 @@
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 profile="${1:-qa}"
-if [[ "$profile" != qa && "$profile" != encoder ]]; then
-  echo 'Usage: ./setup.sh [qa|encoder]' >&2
+if [[ "$profile" != qa && "$profile" != encoder && "$profile" != masking ]]; then
+  echo 'Usage: ./setup.sh [qa|encoder|masking]' >&2
   exit 2
 fi
 command -v uv >/dev/null || { echo 'Install uv from https://docs.astral.sh/uv/getting-started/installation/ and retry.' >&2; exit 1; }

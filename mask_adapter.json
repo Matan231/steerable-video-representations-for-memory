@@ -1,0 +1,9 @@
+{
+  "file": "latent_mask_adapter_fp32.npz",
+  "bytes": 47418502,
+  "sha256": "8b5bd04d35befda491ac192573029d0d8b869e0a8c67bc4c03196e619d4ff968",
+  "rank": 16,
+  "alpha": 16.0,
+  "seed": 0,
+  "mean_mask_weight": 0.5
+}

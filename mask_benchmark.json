@@ -1,0 +1,79 @@
+{
+  "gpu": "NVIDIA L40S",
+  "samples": 12,
+  "warmups": 3,
+  "peak_gpu_used_mib_sampled": 28055,
+  "model_load_seconds": 14.374,
+  "latency_s": {
+    "mask_seconds": {
+      "p50": 0.29174500000000003,
+      "p95": 5.6656735
+    },
+    "render_seconds": {
+      "p50": 0.06443,
+      "p95": 0.0649125
+    }
+  },
+  "timings": [
+    {
+      "video_id": "ZAJAJ",
+      "mask_seconds": 3.39631,
+      "render_seconds": 0.0644
+    },
+    {
+      "video_id": "4YL07",
+      "mask_seconds": 0.32753,
+      "render_seconds": 0.06424
+    },
+    {
+      "video_id": "RZY2I",
+      "mask_seconds": 0.28724,
+      "render_seconds": 0.06433
+    },
+    {
+      "video_id": "CR5G1",
+      "mask_seconds": 0.29625,
+      "render_seconds": 0.06466
+    },
+    {
+      "video_id": "WRW74",
+      "mask_seconds": 0.28589,
+      "render_seconds": 0.0644
+    },
+    {
+      "video_id": "VKXLL",
+      "mask_seconds": 0.24305,
+      "render_seconds": 0.06516
+    },
+    {
+      "video_id": "M1GW9",
+      "mask_seconds": 5.83256,
+      "render_seconds": 0.06444
+    },
+    {
+      "video_id": "6H78U",
+      "mask_seconds": 5.52913,
+      "render_seconds": 0.06433
+    },
+    {
+      "video_id": "SMVKB",
+      "mask_seconds": 0.26592,
+      "render_seconds": 0.06471
+    },
+    {
+      "video_id": "DQ46N",
+      "mask_seconds": 0.20822,
+      "render_seconds": 0.06464
+    },
+    {
+      "video_id": "80E3X",
+      "mask_seconds": 0.22769,
+      "render_seconds": 0.06442
+    },
+    {
+      "video_id": "ABHC6",
+      "mask_seconds": 0.31709,
+      "render_seconds": 0.06444
+    }
+  ]
+}

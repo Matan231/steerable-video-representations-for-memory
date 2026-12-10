@@ -1,0 +1,50 @@
+{
+  "dataset": "STAR validation",
+  "cases": [
+    {
+      "video_id": "OCVY4",
+      "question_id": "Interaction_T1_3855",
+      "question": "Which object was taken by the person?",
+      "choices": [
+        "The food.",
+        "The shoe.",
+        "The cup/glass/bottle.",
+        "The dish."
+      ],
+      "answer": "A",
+      "source_start_sec": 1.1,
+      "source_end_sec": 8.1,
+      "source_sha256": "81b8603abf861b38d12f9dff802c0d80ea9f99603dcb30bf5f6f467a65080376"
+    },
+    {
+      "video_id": "I562C",
+      "question_id": "Interaction_T4_3827",
+      "question": "What did the person do while they were sitting on the chair and touching the food?",
+      "choices": [
+        "Took the dish.",
+        "Took the picture.",
+        "Washed the dish.",
+        "Put down the sandwich."
+      ],
+      "answer": "A",
+      "source_start_sec": 14.5,
+      "source_end_sec": 19.9,
+      "source_sha256": "81a254ca587904b10aa6b93f930aa874d83537428012c812e3259ba1ec07f8b3"
+    },
+    {
+      "video_id": "BAUQE",
+      "question_id": "Interaction_T3_2954",
+      "question": "What did the person do while they were touching the clothes?",
+      "choices": [
+        "Tidied up the clothes.",
+        "Took the clothes.",
+        "Washed the clothes.",
+        "Put down the clothes."
+      ],
+      "answer": "A",
+      "source_start_sec": 0.0,
+      "source_end_sec": 7.0,
+      "source_sha256": "d7596c6841c0064d35f77d7bbd7b38e92521114de6e24080f2e14c5caccb51bf"
+    }
+  ]
+}

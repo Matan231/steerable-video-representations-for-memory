@@ -37,9 +37,13 @@ def configure():
 
 
 class Encoder:
+    metadata_file = "adapter.json"
+    frames = FRAMES
+    auxiliary_weights = ()
+
     def __init__(self):
-        config = json.loads((ROOT / "adapter.json").read_text())
-        self.residual_scale = config["residual_scale"]
+        self.config = config = json.loads((ROOT / self.metadata_file).read_text())
+        self.latent_frames = (self.frames - 1) // 4 + 1
         self.pipe = GenCeptionPipeline.from_pretrained(str(ASSETS / "genception_1.3b"), model_size="1.3b")
         transformer = self.pipe.transformer
         # Match training. The frozen DiT parameters are held in FP32 and the
@@ -50,8 +54,9 @@ class Encoder:
         slots = nnx.to_flat_state(nnx.state(transformer, nnx.LoRAParam))
         with np.load(ROOT / config["file"], allow_pickle=False) as saved:
             keys = {".".join(map(str, key)) + ".value" for key, _ in slots}
-            if keys != set(saved.files):
+            if keys.union(self.auxiliary_weights) != set(saved.files):
                 raise ValueError("Adapter checkpoint keys do not match the model projections.")
+            self.extra_weights = {key: saved[key] for key in self.auxiliary_weights}
             for key, slot in slots:
                 tensor = saved[".".join(map(str, key)) + ".value"]
                 if tensor.shape != slot.shape or tensor.dtype != np.float32:
@@ -62,8 +67,7 @@ class Encoder:
             if isinstance(module, WanAttention):
                 module.attention_kernel = "dot_product"
         cfg = transformer.config
-        # The VAE maps 17 x 128 x 192 input frames to a 5 x 16 x 24 latent grid.
-        video_tokens = 5 * 8 * 12
+        video_tokens = self.latent_frames * 8 * 12
         n1 = cfg.token1_num_frames * cfg.token1_num_per_frame
         n2 = cfg.token2_num_frames * cfg.token2_num_per_frame
         transformer.blocks.attn1.total_token_num_lst = f"_{video_tokens}_{n1}_{n2}"
@@ -85,25 +89,34 @@ class Encoder:
         self.text = self.text.to(DEVICE).eval().requires_grad_(False)
         self.tokenizer = t5.HuggingfaceTokenizer(str(t5_root / "google/umt5-xxl"), clean="whitespace")
 
-    def encode(self, source, question):
-        video = media.read_video(str(source))
-        indices = np.linspace(0, len(video) - 1, FRAMES, dtype=int)
-        pixels = preprocess_video(video[indices], height=HEIGHT, width=WIDTH, num_frames=FRAMES)
+    def sample_frames(self, video):
+        indices = np.linspace(0, len(video) - 1, self.frames, dtype=int)
+        return preprocess_video(video[indices], height=HEIGHT, width=WIDTH, num_frames=self.frames), indices
+
+    def embed_question(self, question):
         ids, mask = self.tokenizer(question, return_mask=True, add_special_tokens=True, truncation=True, max_length=226)
         count = int(mask.sum())
         with torch.inference_mode():
             text = self.text(ids.to(DEVICE), mask.to(DEVICE))[0, :count]
         padded = np.zeros((1, 226, 4096), dtype=np.float32)
         padded[0, :count] = text.float().cpu().numpy()
-        embedding = self.pipe._prepare_prompt_embeds(padded)
+        return self.pipe._prepare_prompt_embeds(padded)
+
+    def encode_frames(self, pixels):
         self.pipe.vae_cache.clear_cache()
         encoded = self.pipe.vae.encode(jnp.asarray(pixels[None], dtype=jnp.bfloat16), self.pipe.vae_cache)
         latent = jnp.transpose(encoded.latent_dist.mode(), (0, 4, 1, 2, 3)).astype(jnp.bfloat16)
-        if latent.shape != (1, 16, 5, 16, 24):
+        if latent.shape != (1, 16, self.latent_frames, 16, 24):
             raise ValueError(f"Unexpected video latent shape: {latent.shape}")
+        return latent
+
+    def encode(self, source, question):
+        pixels, indices = self.sample_frames(media.read_video(str(source)))
+        embedding = self.embed_question(question)
+        latent = self.encode_frames(pixels)
         prediction, _, _ = _transformer_forward(
             self.graph, self.params, self.rest, latent, jnp.zeros((1,), dtype=jnp.int32), embedding)
-        result = (latent + self.residual_scale * prediction).astype(jnp.bfloat16)
+        result = (latent + self.config["residual_scale"] * prediction).astype(jnp.bfloat16)
         return jax.block_until_ready(result), indices
 
     def decode(self, latent):
@@ -126,11 +139,11 @@ class Reader:
             local, local_files_only=True, dtype=torch.bfloat16, device_map=DEVICE,
             attn_implementation="sdpa").eval().requires_grad_(False)
 
-    def prepare(self, video, question, choices, source_indices):
+    def prepare(self, video, question, choices, source_indices, *, fps=2.0):
         options = "\n".join(f"{letter}. {choice}" for letter, choice in zip("ABCD", choices))
         text = f"{question}\n{options}\nAnswer with exactly one capital letter: A, B, C, or D."
         messages = [{"role": "user", "content": [
-            {"type": "video", "video": video.resolve().as_uri(), "fps": 2.0,
+            {"type": "video", "video": video.resolve().as_uri(), "fps": fps,
              "resized_height": HEIGHT, "resized_width": WIDTH},
             {"type": "text", "text": text},
         ]}]

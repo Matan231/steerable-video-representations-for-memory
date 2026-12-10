@@ -2,5 +2,6 @@
 assets/
 outputs/
 residual_rgb_adapter_fp32.npz
+latent_mask_adapter_fp32.npz
 __pycache__/
 *.py[cod]

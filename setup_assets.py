@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import tarfile
 from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 
@@ -14,7 +15,10 @@ from remotezip import RemoteZip
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
-RELEASE_TAG = "v0.1.0"
+HANDOFF_NAME = "steerable-video-representations-for-memory"
+RELEASE_URL = (
+    f"https://github.com/Matan231/{HANDOFF_NAME}/releases/download/v0.2.0/{HANDOFF_NAME}.tar.gz"
+)
 GENCEPTION = "d5bf6bad6a781bbfb5edb1ac98b53feb2a8dcf5d"
 WAN_CODE = "9737cba9c1c3c4d04b33fcad41c111989865d315"
 WAN_WEIGHTS = "37ec512624d61f7aa208f7ea8140a131f93afc9a"
@@ -65,26 +69,39 @@ def fetch_genception():
             raise ValueError(f"Unexpected size for {path}")
 
 
-def fetch_adapter():
-    metadata = json.loads((ROOT / "adapter.json").read_text())
-    path = ROOT / metadata["file"]
-    if not path.is_file():
-        if not shutil.which("gh"):
-            raise FileNotFoundError("Download the release archive with the adapter included, or install and sign in to GitHub CLI.")
-        with TemporaryDirectory(dir=ROOT, prefix=".adapter-") as directory:
-            partial = Path(directory) / path.name
-            subprocess.run([
-                "gh", "release", "download", RELEASE_TAG, "--pattern", path.name, "--output", partial,
-            ], cwd=ROOT, check=True)
-            verify(partial, metadata["sha256"])
-            partial.replace(path)
-    verify(path, metadata["sha256"])
+def fetch_adapters(profile):
+    config_files = {"qa": ("adapter.json", "mask_adapter.json"),
+                    "encoder": ("adapter.json",), "masking": ("mask_adapter.json",)}
+    missing = []
+    for config_file in config_files[profile]:
+        config = json.loads((ROOT / config_file).read_text())
+        path = ROOT / config["file"]
+        if path.is_file():
+            verify(path, config["sha256"])
+        else:
+            missing.append((path, config["sha256"]))
+    if not missing:
+        return
+    print("Downloading trained weights from the release archive", flush=True)
+    with TemporaryDirectory(dir=ROOT, prefix=".adapters-") as directory:
+        bundle_path = Path(directory) / "handoff.tar.gz"
+        with urlopen(RELEASE_URL, timeout=120) as source, bundle_path.open("wb") as target:
+            shutil.copyfileobj(source, target)
+        with tarfile.open(bundle_path) as bundle:
+            for path, checksum in missing:
+                partial = Path(directory) / path.name
+                with bundle.extractfile(f"{HANDOFF_NAME}/{path.name}") as source, partial.open("wb") as target:
+                    shutil.copyfileobj(source, target)
+                verify(partial, checksum)
+                partial.replace(path)
 
 
 def fetch_clips(selection):
-    manifest = json.loads((ROOT / "demo_cases.json").read_text())
+    masking = selection == "masking"
+    manifest_name = "mask_demo_cases.json" if masking else "demo_cases.json"
+    manifest = json.loads((ROOT / manifest_name).read_text())
     ids = manifest["quick"] if selection == "quick" else {row["video_id"] for row in manifest["cases"]}
-    clips = ASSETS / "clips"
+    clips = ASSETS / ("mask_clips" if masking else "clips")
     clips.mkdir(parents=True, exist_ok=True)
     needed = [row for row in manifest["cases"] if row["video_id"] in ids and not (clips / (row["video_id"] + ".mp4")).is_file()]
     if not needed:
@@ -109,14 +126,14 @@ def fetch_clips(selection):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=("qa", "encoder", "clips"))
-    parser.add_argument("--demo-set", choices=("quick", "benchmark"), default="quick")
+    parser.add_argument("profile", choices=("qa", "encoder", "masking", "clips"))
+    parser.add_argument("--demo-set", choices=("quick", "benchmark", "masking"), default="quick")
     args = parser.parse_args()
     ASSETS.mkdir(exist_ok=True)
     if args.profile == "clips":
         fetch_clips(args.demo_set)
         return
-    fetch_adapter()
+    fetch_adapters(args.profile)
     clone_source("https://github.com/google-deepmind/representations4d.git", GENCEPTION, ASSETS / "representations4d")
     clone_source("https://github.com/Wan-Video/Wan2.1.git", WAN_CODE, ASSETS / "Wan2.1")
     fetch_genception()
@@ -130,6 +147,8 @@ def main():
             allow_patterns=["*.safetensors", "*.json", "*.txt", "*.jinja"],
         )
         fetch_clips(args.demo_set)
+    if args.profile in {"qa", "masking"}:
+        fetch_clips("masking")
     print("Setup complete.", flush=True)
 
 

@@ -2,7 +2,7 @@
 
 ![RGB pipeline from the presentation](docs/rgb-pipeline.png)
 
-## Latency
+## RGB output latency
 
 | Operation | Median | p95 |
 | --- | ---: | ---: |
@@ -11,7 +11,7 @@
 
 Measured on 12 clips after 3 warmups on an RTX A6000. QA includes RGB decoding and answer generation. Model loading took 18.92 s in the benchmark.
 
-## System
+## RGB output system
 
 | Component | Configuration |
 | --- | --- |
@@ -23,4 +23,23 @@ Measured on 12 clips after 3 warmups on an RTX A6000. QA includes RGB decoding a
 | GPU | RTX A6000 (48 GB), 43.4 GiB peak with QA |
 | Base model downloads | 14.8 GB for the encoder, 32.3 GB with the QA reader |
 
-[Handoff archive and setup](https://github.com/Matan231/steerable-video-representations-for-memory/releases/download/v0.1.0/steerable-video-representations-for-memory.tar.gz) · [Presentation (PDF)](https://github.com/Matan231/steerable-video-representations-for-memory/blob/main/docs/steerable-video-representations.pdf)
+
+## Latent masking
+
+33 frames at 128 × 192, 47.42 MB adapter with a soft mean mask weight of 0.50.
+
+| Operation | Median | p95 |
+| --- | ---: | ---: |
+| Video to mask | 0.29 s | 5.67 s |
+| Mask to decoded RGB | 0.064 s | 0.065 s |
+
+Measured on 12 clips after 3 warmups on an L40S. Peak GPU memory was 27.4 GiB for masking and decoding.
+
+```bash
+./setup.sh masking
+./run.sh mask-demo
+```
+
+The demo writes three side-by-side comparison videos to `outputs/masking/`. To also run QA, use `./setup.sh qa` and `./run.sh mask-demo --qa`.
+
+[Handoff archive and setup](https://github.com/Matan231/steerable-video-representations-for-memory/releases/download/v0.2.0/steerable-video-representations-for-memory.tar.gz) · [Presentation (PDF)](https://github.com/Matan231/steerable-video-representations-for-memory/blob/main/docs/steerable-video-representations.pdf)

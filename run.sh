@@ -18,4 +18,8 @@ export JAX_COMPILATION_CACHE_DIR="${JAX_COMPILATION_CACHE_DIR:-$root/assets/jax-
 export FORCE_QWENVL_VIDEO_READER=decord
 export TOKENIZERS_PARALLELISM=false
 export HF_HUB_OFFLINE=1
+if [[ "${1:-}" == mask-demo ]]; then
+  shift
+  exec "$python" "$root/mask_demo.py" "$@"
+fi
 exec "$python" "$root/demo.py" "$@"
